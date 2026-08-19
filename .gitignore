@@ -9,9 +9,6 @@ __pycache__/
 # Environment variables / secrets
 .env
 
-# Django local database
-db.sqlite3
-
 # Logs
 *.log
 
