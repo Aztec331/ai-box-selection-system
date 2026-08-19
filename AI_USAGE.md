@@ -4,7 +4,15 @@
 
 AI assistance was used during the development of the AI Box Selection System as a development aid.
 
-The AI was used for:
+AI-generated suggestions were reviewed, tested, and adapted before being included in the project. The developer remained responsible for understanding, validating, and making the final implementation decisions.
+
+---
+
+## AI Tools Used
+
+### ChatGPT
+
+ChatGPT was used throughout development for:
 
 - Understanding Django and Django REST Framework concepts
 - Planning the backend implementation
@@ -16,71 +24,129 @@ The AI was used for:
 - Reviewing API responses
 - Preparing project documentation
 
-All AI-generated suggestions were reviewed, tested, and adapted before being included in the project.
+No AI-generated code or documentation was accepted without review and verification.
 
 ---
 
-## Areas Where AI Assistance Was Used
+## Representative Prompts Used
 
-### 1. Project Planning
+The following are representative examples of prompts used during development.
 
-AI assistance was used to break the assignment into smaller implementation slices.
+### Backend Implementation
 
-The project was developed incrementally, covering:
+> "Let's begin Slice 4."
 
-- Database models
-- Product APIs
-- Box APIs
-- Order APIs
-- Serializers
-- Recommendation service
-- Recommendation API
-- Automated tests
-- API testing documentation
-- Project documentation
+> "This is our current serializers.py, what next?"
 
-This helped keep the implementation manageable and allowed each part to be tested before moving to the next part.
+These prompts were used to continue the implementation incrementally and determine the next backend component to implement.
+
+### Recommendation Logic
+
+> "I guess this version is better..."
+
+The recommendation implementation was reviewed and refined to handle product dimensions, box dimensions, weight, volume, and cost.
+
+### API Response Review
+
+> "Our response is correct? As it only shows quantity but doesn't show quantity of which product."
+
+This identified an API response design issue and resulted in the OrderItem response being updated to include `product_id`, `product_name`, and `quantity`.
+
+### Testing
+
+> "We should test 1 or 2 more for all scenarios."
+
+This was used to verify multiple recommendation outcomes, including successful recommendations and cases where no suitable box existed.
+
+### Documentation
+
+> "Make a professional README."
+
+AI assistance was used to draft project documentation, which was subsequently reviewed and corrected manually.
 
 ---
 
-### 2. Django REST Framework Implementation
+## Accepted Outputs
 
-AI assistance was used while implementing:
+AI-generated suggestions were accepted when they matched the project requirements and passed manual verification.
 
-- Function-based DRF views
-- `ModelSerializer` classes
-- URL routing
-- Request validation
-- HTTP response handling
-- Database transactions
+### Recommendation Service
 
-The implementation was kept intentionally simple because this project was developed as an internship assignment rather than a production system.
+The recommendation service structure was accepted after verifying that it:
+
+- Calculates total order weight
+- Calculates total order volume
+- Checks box capacity
+- Checks product dimensions
+- Supports different product orientations
+- Selects the lowest-cost suitable box
+
+### Serializer Structure
+
+The final serializer design was accepted after verifying the API response and correcting the OrderItem representation to expose:
+
+- `product_id`
+- `product_name`
+- `quantity`
+
+### API Structure
+
+The function-based DRF view approach was accepted because it was appropriate for the small scope of the internship assignment and remained simple to understand and test.
 
 ---
 
-### 3. Recommendation Logic
+## Rejected or Corrected Outputs
 
-AI assistance was used to design and review the box recommendation algorithm.
+AI-generated outputs were rejected or corrected when they did not satisfy the project requirements.
 
-The final implementation considers:
+### Order Item Response
 
-- Total order weight
-- Total order volume
-- Box maximum weight
-- Box volume
-- Product dimensions
-- Different product orientations
-- Box cost
+The initial implementation exposed only:
 
-The final algorithm selects the lowest-cost box that satisfies the implemented constraints.
+```json
+{
+    "quantity": 2
+}
+```
 
-The recommendation logic was manually tested against multiple scenarios, including:
+This was rejected because the API consumer could not determine which product the quantity belonged to.
 
-- Small box recommendation
-- Medium box recommendation
-- Large box recommendation
-- Orders exceeding available box capacity
-- Non-existent orders
+It was corrected to:
+
+```json
+{
+    "product_id": 1,
+    "product_name": "Laptop",
+    "quantity": 2
+}
+```
+
+### README Markdown Formatting
+
+Several generated README versions contained incorrectly escaped Markdown characters and encoding issues.
+
+Examples included:
+
+```text
+\#
+\##
+\`\`\`
+\|
+```
+
+and incorrectly encoded characters.
+
+These versions were rejected because they would not render correctly on GitHub.
+
+The Markdown was corrected and manually reviewed before the README was pushed.
+
+### Missing TEST_OUTPUT.md Content
+
+AI assistance initially instructed the developer to create `TEST_OUTPUT.md` without providing the actual file content.
+
+This was identified as an omission.
+
+A complete `TEST_OUTPUT.md` was subsequently created containing API examples, responses, validation cases, recommendation scenarios, and the automated test output.
 
 ---
 
@@ -94,43 +160,13 @@ AI assistance was not treated as automatically correct. During development, seve
 
 The initial order response only returned the quantity for each order item.
 
-For example:
-
-```json
-{
-    "items": [
-        {
-            "quantity": 2
-        }
-    ]
-}
-```
-
-This was not sufficient for an API consumer because it did not identify which product the quantity belonged to.
-
 ### Correction
 
-The `OrderItemSerializer` was updated so that the response includes:
+The `OrderItemSerializer` was updated to return:
 
 - `product_id`
 - `product_name`
 - `quantity`
-
-The final response is:
-
-```json
-{
-    "items": [
-        {
-            "product_id": 1,
-            "product_name": "Laptop",
-            "quantity": 2
-        }
-    ]
-}
-```
-
-This provides the frontend/API consumer with the necessary product information.
 
 ---
 
@@ -138,50 +174,25 @@ This provides the frontend/API consumer with the necessary product information.
 
 ### Issue
 
-During the slice-based development workflow, AI assistance failed to remind the developer to stage, commit, and push the completed Slice 5 changes before moving to the next slice.
-
-The developer identified the omission.
+AI assistance failed to remind the developer to stage, commit, and push the completed Slice 5 changes before moving to the next slice.
 
 ### Correction
 
-The changes were committed and pushed before continuing with the next development slice.
+The changes were committed and pushed before continuing.
 
 This reinforced the workflow of completing, testing, committing, and pushing each project slice before starting the next one.
 
 ---
 
-## 3. `TEST_OUTPUT.md` Content Was Initially Not Provided
+## 3. TEST_OUTPUT.md Content Was Initially Not Provided
 
 ### Issue
 
 AI assistance instructed the developer to create `TEST_OUTPUT.md` but initially failed to provide the actual file content.
 
-The developer identified this omission.
-
 ### Correction
 
-A complete `TEST_OUTPUT.md` was subsequently created containing:
-
-- Product API examples
-- Box API examples
-- Order API examples
-- Box recommendation examples
-- Successful recommendation scenarios
-- No-suitable-box response
-- Order-not-found response
-- Validation examples
-- Automated test output
-
-The final automated test result documented in the file was:
-
-```text
-Found 10 test(s).
-..........
-----------------------------------------------------------------------
-Ran 10 tests in 0.171s
-
-OK
-```
+The complete test-output document was subsequently created and committed.
 
 ---
 
@@ -189,39 +200,11 @@ OK
 
 ### Issue
 
-During the documentation process, AI-generated README content repeatedly contained incorrectly escaped Markdown characters and encoding issues.
-
-Examples included:
-
-```text
-\#
-\##
-\`\`\`
-\|
-```
-
-and incorrectly encoded characters such as:
-
-```text
-→
-×
-│
-```
-
-If committed as-is, these would have resulted in poor GitHub Markdown rendering.
+AI-generated README content repeatedly contained incorrectly escaped Markdown and encoding issues.
 
 ### Correction
 
-The developer identified the formatting issue and corrected the README so that:
-
-- Markdown headings use normal `#`, `##`, and `###`
-- Code blocks use normal triple backticks
-- Tables use normal Markdown syntax
-- Inline code uses normal backticks
-- Links use valid Markdown
-- Special characters use correct encoding
-
-The README was reviewed before being pushed.
+The README was manually corrected so that it uses valid GitHub Markdown and correct character encoding before being pushed.
 
 ---
 
@@ -229,13 +212,13 @@ The README was reviewed before being pushed.
 
 ### Issue
 
-While testing the recommendation service in a new Django shell session, the following error occurred:
+A fresh Django shell session produced:
 
 ```text
 NameError: name 'recommend_box' is not defined
 ```
 
-The recommendation function had not been imported into that shell session.
+because the recommendation function had not been imported into that shell session.
 
 ### Correction
 
@@ -256,7 +239,7 @@ This was a shell-session usage issue rather than a defect in the recommendation 
 
 AI-generated suggestions were not considered complete until they were manually verified.
 
-The following verification methods were used:
+The following verification methods were used.
 
 ### Django System Check
 
@@ -282,7 +265,7 @@ Final result:
 Found 10 test(s).
 ..........
 ----------------------------------------------------------------------
-Ran 10 tests in 0.171s
+Ran 10 tests in 0.182s
 
 OK
 ```
@@ -305,7 +288,7 @@ The REST APIs were tested using Postman, including:
 
 ### Recommendation Testing
 
-Multiple orders were tested to verify different recommendation outcomes:
+Multiple scenarios were verified:
 
 | Scenario | Result |
 |---|---|
@@ -333,7 +316,7 @@ The developer was responsible for:
 - Reviewing documentation
 - Making final implementation decisions
 
-The final implementation was therefore based on a combination of AI assistance and manual development, testing, and review.
+The final implementation was based on a combination of AI assistance and manual development, testing, and review.
 
 ---
 
@@ -341,6 +324,6 @@ The final implementation was therefore based on a combination of AI assistance a
 
 AI assistance helped accelerate development, debugging, planning, and documentation of the project.
 
-However, the development process demonstrated that AI-generated suggestions require verification. Several issues were identified during implementation, including API response design, development workflow omissions, documentation generation problems, and a shell-session import error.
+However, the development process demonstrated that AI-generated suggestions require verification. Issues involving API response design, development workflow, documentation formatting, and development-environment usage were identified and corrected before completion.
 
-Each identified issue was reviewed and corrected before the corresponding project work was considered complete.
+The final implementation was manually reviewed and verified using Django checks, automated tests, and Postman API testing.
